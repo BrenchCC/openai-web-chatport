@@ -1,0 +1,13 @@
+body { font-family: Arial, sans-serif; min-width: 360px; margin: 0; background: #101216; color: #f2f4f8; }
+.app { padding: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.brand-icon { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(64, 249, 155, 0.25), 0 10px 28px rgba(64, 249, 155, 0.18); }
+h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0; }
+.subtitle { margin: 0; color: #aeb7c4; font-size: 12px; }
+#status { margin: 8px 0; font-weight: 600; }
+#preview { max-height: 220px; overflow: auto; background: #151922; color: #dfe6ee; border: 1px solid #293241; border-radius: 8px; padding: 8px; white-space: pre-wrap; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+button { flex: 1; padding: 8px; cursor: pointer; border: 1px solid #354052; border-radius: 7px; background: #202733; color: #f2f4f8; }
+button:hover { border-color: #40f99b; color: #40f99b; }
+.hidden { display: none; }
+.privacy { margin-top: 12px; font-size: 12px; color: #8f9bab; }

@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "chatport",
+  "version": "0.1.0",
+  "description": "Copy ChatGPT conversations as API-ready OpenAI messages JSON.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardRead",
+    "clipboardWrite",
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "src/content/extractors/chatgpt.js",
+        "src/content/index.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/native-copy.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "assets/icons/chatport-icon-16.png",
+    "32": "assets/icons/chatport-icon-32.png",
+    "48": "assets/icons/chatport-icon-48.png",
+    "128": "assets/icons/chatport-icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/chatport-icon-16.png",
+      "32": "assets/icons/chatport-icon-32.png",
+      "48": "assets/icons/chatport-icon-48.png",
+      "128": "assets/icons/chatport-icon-128.png"
+    },
+    "default_title": "chatport"
+  }
+}

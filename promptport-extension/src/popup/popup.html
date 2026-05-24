@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chatport</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="brand">
+        <img src="../../assets/icons/chatport-icon.svg" alt="" class="brand-icon" />
+        <div>
+          <h1>chatport</h1>
+          <p class="subtitle">Copy ChatGPT chats as API-ready messages.</p>
+        </div>
+      </header>
+      <p id="status">Loading...</p>
+      <section id="stats" class="hidden"></section>
+      <section>
+        <h2>Preview</h2>
+        <pre id="preview">-</pre>
+      </section>
+      <section class="actions">
+        <button id="copy-json">Copy JSON</button>
+        <button id="copy-python">Copy Python</button>
+        <button id="refresh">Refresh</button>
+      </section>
+      <section class="actions">
+        <button id="copy-native-json" title="Attaches Chrome debugger only while this click runs, then presses ChatGPT's native copy buttons.">
+          Copy Native JSON (debugger on click)
+        </button>
+      </section>
+      <p class="privacy">Runs locally. Nothing is uploaded.</p>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
