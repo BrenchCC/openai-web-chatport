@@ -293,6 +293,9 @@
   }
 
   function detectRole(messageNode) {
+    const unitRole = messageNode.getAttribute('data-chatgpt-search-unit-key')?.split(':').pop();
+    if (unitRole === 'user' || unitRole === 'assistant') return unitRole;
+
     const roleAttr = messageNode.getAttribute('data-message-author-role');
     if (roleAttr === 'user' || roleAttr === 'assistant') return roleAttr;
 
@@ -307,7 +310,14 @@
   }
 
   function getMessageContainers() {
-    const candidates = [...document.querySelectorAll('[data-message-author-role]')];
+    const selector = [
+      '[data-message-author-role]',
+      '[data-chatgpt-search-unit-key$=":user"]',
+      '[data-chatgpt-search-unit-key$=":assistant"]',
+    ].join(',');
+    const candidates = [...document.querySelectorAll(selector)].filter((node) =>
+      !node.closest('[inert], [aria-hidden="true"]') && !node.parentElement.closest(selector)
+    );
     if (candidates.length > 0) return candidates;
 
     return [...document.querySelectorAll('article')].filter((node) =>
@@ -385,6 +395,11 @@
   }
 
   function extractMessageContent(node, role, options) {
+    if (node.hasAttribute('data-chatgpt-search-unit-key')) {
+      const body = node.querySelector('[data-user-message-bubble]') || node;
+      return extractMarkdownLikeText(body, options);
+    }
+
     if (role === 'assistant') {
       const body = getMessageBody(node);
       if (body !== node) return extractMarkdownLikeText(body, options);
